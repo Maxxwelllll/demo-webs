@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="stylesheet" href="Study.css">
+    <title>Choose Action</title>
+</head>
+<body>
+    <header>
+        <h3>StudentExchange</h3>
+        <div class="nav-right">
+            <a href="index.html">
+                <button>
+                    <img src="homeicon.jpg" alt="home" aria-hidden="true">
+                    Home
+                </button>
+            </a>
+            <a href="ChooseAction.html">
+                <button>
+                    <img src="marketplace.jpg" alt="marketplace" aria-hidden="true">
+                    Marketplace
+                </button>
+            </a>
+            <a href="Profile.html">
+                <button>
+                    <img src="Account.jpg" alt="profile" aria-hidden="true">
+                    Profile
+                </button>
+            </a>
+        </div>
+    </header>
+
+    <main class="how-it-works">
+        <div class="marketplace-intro">
+            <h1 id="Quote">Welcome to StudentExchange Marketplace! 🎉</h1>
+            <p class="m01">Choose what you'd like to do:</p>
+            <ul class="marketplace-benefits">
+                <li>✓ Connect with fellow students instantly</li>
+                <li>✓ Save money while shopping sustainably</li>
+                <li>✓ Build a supportive campus community</li>
+            </ul>
+        </div>
+
+        <section class="choices" aria-label="Choose an action">
+            <div class="choice-grid">
+                <form class="choice-form sell-form" onclick="handleAction(event, 'sell')">
+                    <div class="form-icon sell-icon">
+                        <img src="sell.jpg" alt="sell icon" aria-hidden="true">
+                    </div>
+                    <h3>Start Selling</h3>
+                    <p>List an item for sale and set a price. Reach other students quickly.</p>
+                    <button type="submit" class="choice-btn sell-btn">Sell Now</button>
+                </form>
+
+                <form class="choice-form buy-form" onclick="handleAction(event, 'buy')">
+                    <div class="form-icon buy-icon">
+                        <img src="search.jpg" alt="buy icon" aria-hidden="true">
+                    </div>
+                    <h3>Start Browsing</h3>
+                    <p>Browse available items and contact sellers to arrange pickup.</p>
+                    <button type="submit" class="choice-btn buy-btn">Browse Now</button>
+                </form>
+
+                <form class="choice-form donate-form" onclick="handleAction(event, 'donate')">
+                    <div class="form-icon donate-icon">
+                        <img src="Account.jpg" alt="donate icon" aria-hidden="true">
+                    </div>
+                    <h3>Start Donating</h3>
+                    <p>Give away items free to students who need them. Promote reuse.</p>
+                    <button type="submit" class="choice-btn donate-btn">Donate Now</button>
+                </form>
+            </div>
+
+            <div class="choice-footer">
+                <div id="selectedInfo" class="choice-info" aria-live="polite" style="display: none;"></div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function handleAction(event, action) {
+            event.preventDefault();
+            // Redirect immediately based on action
+            if(action === 'sell') {
+                window.location.href = 'PostItem.html?action=sell';
+            } else if(action === 'buy') {
+                window.location.href = 'Search.html';
+            } else if(action === 'donate') {
+                window.location.href = 'PostItem.html?action=donate';
+            }
+        }
+    </script>
+
+</body>
+</html>

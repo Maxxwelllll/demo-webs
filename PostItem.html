@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="Study.css">
+    <title>Post Item</title>
+
+</head>
+<body>
+
+    <header>
+        <h3>StudentExchange</h3>
+
+        <br>
+
+         <div class="nav-right">
+
+        <a href="index.html">
+        <button>
+            <img src="homeicon.jpg" alt="home" aria-hidden="true">
+            Home
+        </button>
+        </a>
+
+        <a href="ChooseAction.html">
+        <button>
+            <img src="marketplace.jpg" alt="marketplace" aria-hidden="true">
+            Marketplace
+        </button>
+        </a>
+
+    <a href="Profile.html">
+        <button>
+            <img src="Account.jpg" alt="profile" aria-hidden="true">
+            Profile
+        </button>
+    </a>
+
+
+    
+    
+
+        </div>
+
+    </header>
+    
+    
+
+    <h1 class="text-center"><strong>Post an Item</strong></h1>
+    <p id="para1">Share your resources with fellow students</p>
+
+    <script>
+        // Detect action from URL query param and pre-select radio
+        (function(){
+            const params = new URLSearchParams(window.location.search);
+            const action = params.get('action');
+            if(action === 'sell') {
+                document.getElementById('sell').checked = true;
+            } else if(action === 'donate') {
+                document.getElementById('donate').checked = true;
+            } else if(action === 'trade') {
+                document.getElementById('trade').checked = true;
+            }
+        })();
+    </script>
+
+
+    <form>
+    <div class="form-card">
+        <form>
+            <div class="form-section">
+                <label for="Title">Title</label>
+                <input type="text" 
+                       id="Title" 
+                       name="Title" 
+                       placeholder="e.g., Casio Calculator 8th gen"
+                       required>
+            </div>
+
+            <div class="form-section">
+                <label for="Description">Description</label>
+                <textarea id="Description" 
+                          name="Description" 
+                          placeholder="e.g., A scientific calculator suitable for high school and college students. It is in perfect condition."
+                          rows="4"
+                          required></textarea>
+            </div>
+
+            <div class="form-section">
+                <label for="Condition">Condition</label>
+                <select id="Condition" name="Condition" required>
+                    <option value="">Select condition...</option>
+                    <option value="New">New</option>
+                    <option value="Like New">Like New</option>
+                    <option value="Used - Good">Used - Good</option>
+                    <option value="Used - Acceptable">Used - Acceptable</option>
+                    <option value="For Parts or Not Working">For Parts or Not Working</option>
+                </select>
+            </div>
+
+            <div class="form-section">
+                <label for="Price">Price (in KSh)</label>
+                <input type="number" 
+                       id="Price" 
+                       name="Price" 
+                       placeholder="e.g., 20000" 
+                       step="10" 
+                       min="0"
+                       required>
+            </div>
+
+            <div class="form-section">
+                <label for="Image">Upload Images (Up to 5)</label>
+                <input type="file" 
+                       id="Image" 
+                       name="Image" 
+                       accept="image/*"
+                       multiple>
+                <small>You can select multiple images at once</small>
+            </div>
+
+            <div class="form-section">
+                <label>What would you like to do with this item?</label>
+                <div class="radio-group">
+                    <label class="radio-label">
+                        <input type="radio" id="sell" name="action" value="sell" required>
+                        Sell for money
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" id="donate" name="action" value="donate">
+                        Give away for free
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" id="trade" name="action" value="trade">
+                        Swap for another item
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <input type="submit" value="Post Item">
+            </div>
+        </form>
+    </div>
+    </form>
+        
+    <footer>
+        <div class="footer-content">
+            <div class="contact-info">
+                <h4>Contact Us</h4>
+                <p>Email: support@studentexchange.edu<br>
+                Phone: (555) 123-4567<br>
+                Location: Student Center, Room 200</p>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 StudentExchange. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

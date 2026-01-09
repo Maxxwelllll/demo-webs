@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="Study.css">
+    <title>Profile</title>
+</head>
+<body>
+    <header>
+        <h3>StudentExchange</h3>
+
+        <br>
+
+         <div class="nav-right">
+
+        <a href="index.html">
+        <button>
+            <img src="homeicon.jpg" alt="home" aria-hidden="true">
+            Home
+        </button>
+        </a>
+
+        <a href="ChooseAction.html">
+        <button>
+            <img src="marketplace.jpg" alt="marketplace" aria-hidden="true">
+            Marketplace
+        </button>
+        </a>
+
+     <a href="Profile.html">
+        <button>
+            <img src="Account.jpg" alt="profile" aria-hidden="true">
+            Profile
+        </button>
+    </a>
+
+
+
+        </div>
+
+    </header>
+
+    
+
+    <h1><strong>Account</strong></h1>
+
+    <div class="account-container">
+        <div class="auth-card">
+            <div class="auth-tabs" role="tablist" aria-label="Authentication Tabs">
+                <button class="tab active" data-target="login" role="tab" aria-selected="true">Login</button>
+                <button class="tab" data-target="signup" role="tab" aria-selected="false">Sign Up</button>
+            </div>
+
+            <div class="auth-forms">
+                <form id="login" class="auth-form active" aria-labelledby="login">
+                    <div class="form-row">
+                        <label for="login-email">Email</label>
+                        <input id="login-email" type="email" required placeholder="you@student.edu">
+                    </div>
+                    <div class="form-row">
+                        <label for="login-pass">Password</label>
+                        <input id="login-pass" type="password" required placeholder="••••••••">
+                    </div>
+                    <div class="auth-actions">
+                        <button type="submit" class="btn">Log In</button>
+                        <button type="button" class="btn secondary" id="forgot-btn">Forgot password</button>
+                    </div>
+                    <p class="auth-note">Don't have an account? Click Sign Up to create one.</p>
+                </form>
+
+                <form id="signup" class="auth-form" aria-labelledby="signup">
+                    <div class="form-row">
+                        <label for="signup-first">First name</label>
+                        <input id="signup-first" type="text" required>
+                    </div>
+                    <div class="form-row">
+                        <label for="signup-last">Last name</label>
+                        <input id="signup-last" type="text" required>
+                    </div>
+                    <div class="form-row">
+                        <label for="signup-email">Email</label>
+                        <input id="signup-email" type="email" required placeholder="you@student.edu">
+                    </div>
+                    <div class="form-row">
+                        <label for="signup-pass">Password</label>
+                        <input id="signup-pass" type="password" required placeholder="At least 8 characters">
+                    </div>
+                    <div class="form-row">
+                        <label for="signup-pass2">Confirm password</label>
+                        <input id="signup-pass2" type="password" required>
+                    </div>
+                    <div class="auth-actions">
+                        <button type="submit" class="btn">Create Account</button>
+                        <button type="button" class="btn secondary" id="cancel-signup">Cancel</button>
+                    </div>
+                    <p class="auth-note">By creating an account you agree to our community guidelines.</p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab toggle
+        (function(){
+            const tabs = document.querySelectorAll('.auth-tabs .tab');
+            const forms = document.querySelectorAll('.auth-form');
+            tabs.forEach(t => t.addEventListener('click', e => {
+                tabs.forEach(tb => tb.classList.remove('active'));
+                t.classList.add('active');
+                const target = t.getAttribute('data-target');
+                forms.forEach(f => {
+                    if(f.id === target) { f.classList.add('active'); f.style.display = 'block'; }
+                    else { f.classList.remove('active'); f.style.display = 'none'; }
+                });
+            }));
+
+            // Simple client-side check for signup password match
+            const signup = document.getElementById('signup');
+            if(signup){
+                signup.addEventListener('submit', function(ev){
+                    const p1 = document.getElementById('signup-pass');
+                    const p2 = document.getElementById('signup-pass2');
+                    if(p1.value !== p2.value){
+                        ev.preventDefault();
+                        alert('Passwords do not match.');
+                        p2.focus();
+                    }
+                });
+            }
+        })();
+    </script>
+
+    <footer>
+        <div class="footer-content">
+            <div class="contact-info">
+                <h4>Contact Us</h4>
+                <p>Email: support@studentexchange.edu<br>
+                Phone: (555) 123-4567<br>
+                Location: Student Center, Room 200</p>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 StudentExchange. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
